@@ -1,0 +1,25 @@
+name: Repository Mirroring
+
+on:
+  push:
+    branches:
+      - "**"
+
+jobs:
+    mirror:
+        if: github.repository == 'TheTateo/chocolatine-source'
+        
+        runs-on: ubuntu-latest
+        
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+              with:
+                fetch-depth: 0
+
+            - name: Mirror to chocolatine-mirror
+              uses: yesolutions/mirror-action@master
+              with:
+                REMOTE: git@github.com:TheTateo/chocolatine-mirror.git
+                GIT_SSH_PRIVATE_KEY: ${{ secrets.GIT_PRIVATE_KEY }}
+                GIT_SSH_NO_VERIFY_HOST: "true"
